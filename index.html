@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>For Mahdi | A Special New Year Gift</title>
+<style>
+:root{--gold:#f4c96b;--gold2:#fff0be;--bg:#090b14;--muted:#b9b5c5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:#fff;background:radial-gradient(ellipse at 50% 0%,#30213c 0,#15111f 43%,#070910 100%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;flex:1;display:grid;place-items:center;padding:28px 16px}
+.panel{width:min(570px,100%);text-align:center;padding:36px 25px 30px;border:1px solid #d7ae5b66;border-radius:27px;background:linear-gradient(145deg,#1b1728f2,#0b0d17ed);box-shadow:0 20px 80px #0009,inset 0 1px #ffffff12;backdrop-filter:blur(12px)}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:800}
+h1{font-size:clamp(34px,8vw,58px);margin:14px 0 8px;line-height:1.15;background:linear-gradient(90deg,#fff0be,#e4b44d,#fff0be);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{color:var(--muted);margin:12px 0 25px;line-height:1.9}
+button{border:0;border-radius:14px;padding:14px 25px;margin-top:14px;background:linear-gradient(135deg,#ffe6a0,#c18a32);color:#211707;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 25px #d7a64633;transition:transform .2s}
+button:hover{transform:translateY(-2px)}
+#giftArea{display:none;margin-top:20px}
+.gift{font-size:112px;line-height:1.4;cursor:pointer;filter:drop-shadow(0 10px 25px #e8b84c55);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+.hint{font-size:14px;color:var(--gold2)}
+#message{display:none;margin:22px auto 0;padding:22px 20px;border-radius:18px;border:1px solid #e4b44d66;background:#f4c96b0d;line-height:2}
+#message h2{color:var(--gold2);margin:0 0 12px;font-size:23px}
+#message p{margin:10px 0}
+.signature{color:var(--gold);font-weight:800;margin-top:17px!important}
+.small{font-size:12px;color:#858292;margin-top:25px}
+.hidden{display:none!important}
+footer{position:relative;z-index:1;text-align:center;padding:16px 12px 22px;color:#c7b58d;font-family:Georgia,serif;font-size:13px;letter-spacing:2px}
+.credit{display:inline-block;font-size:clamp(15px,3vw,19px);font-weight:700;font-style:italic;letter-spacing:3px;background:linear-gradient(90deg,#fff0be,#e4b44d,#fff0be);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spark{color:#e4b44d;padding:0 8px}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+<section class="panel">
+  <div class="eyebrow">A SPECIAL GIFT FOR A SPECIAL PERSON</div>
+  <h1>HAPPY NEW YEAR<br>2027</h1>
+  <p class="subtitle">كاين ناس يخلّيو أثر جميل في حياتنا…<br>وهذي مفاجأة صغيرة لواحد منهم ✨</p>
+  <div id="entry">
+    <p class="hint">الهدية هذي لشخص واحد فقط… 👀</p>
+    <button id="start">افتح رسالتك يا مهدي 🎁</button>
+  </div>
+  <div id="giftArea">
+    <p class="subtitle">يا مهدي، هذي ليك وحدك ❤️</p>
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="افتح الهدية">🎁</div>
+    <div class="hint">اضغط على الهدية باش تكتشف رسالتك</div>
+  </div>
+  <div id="message">
+    <h2>كل عام وأنت أفضل صديق وأستاذ عرفته يا مهدي ❤️</h2>
+    <p>شكراً لأنك ما كنتش غير صديق، كنت واحد من الناس اللي شجعوني نآمن بقدراتي وندخل لعالم البرمجة.</p>
+    <p>يمكن بالنسبة ليك كانت مجرد كلمة تشجيع، بصح بالنسبة ليا كانت بداية طريق جديد وحاجة نحب نكمل فيها ونطوّر روحي.</p>
+    <p>تعلمت منك بلي الإنسان يقدر يفتح لغيره أبواب كبيرة بكلمة طيبة، بنصيحة، ولا بمجرد أنه يؤمن بيه.</p>
+    <p>نتمنالك عام مليان نجاح وفرحة وراحة بال، وتتحقق فيه كل الأهداف اللي راك تسعى ليها. ربي يحفظك ويديم بيناتنا الصحبة الطيبة.</p>
+    <p>ومهما نتعلم في البرمجة، ما ننساش شكون كان من أوّل الناس اللي شجعني نبدا. ✨</p>
+    <p class="signature">2027 — تستاهل كل خير يا مهدي! 🌟</p>
+  </div>
+  <div class="small">A little thank you, from the heart ✦</div>
+</section>
+</main>
+<footer aria-label="Website credit"><span class="spark">✦</span><span class="credit">Developed by Ayhem</span><span class="spark">✦</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+function begin(){
+  $('entry').classList.add('hidden');
+  $('giftArea').style.display='block';
+  burst();
+}
+function openGift(){
+  $('gift').textContent='✨💛✨';
+  $('message').style.display='block';
+  burst();
+}
+$('start').addEventListener('click',begin);
+$('gift').addEventListener('click',openGift);
+$('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+const c=$('sky'),ctx=c.getContext('2d');let w,h,particles=[];
+function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',resize);resize();
+function burst(){
+ const x=innerWidth*(.2+Math.random()*.6),y=innerHeight*(.12+Math.random()*.45);
+ for(let i=0;i<65;i++){const a=Math.PI*2*i/65,s=1.5+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65,color:['#f4c96b','#fff0be','#d9a441','#ffffff'][i%4]})}
+}
+for(let i=0;i<3;i++)setTimeout(burst,500+i*900);
+function frame(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ particles=particles.filter(p=>p.life-->0);
+ for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;ctx.globalAlpha=Math.max(0,p.life/65);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill()}
+ ctx.globalAlpha=1;requestAnimationFrame(frame)
+}frame();
+</script>
+</body>
+</html>
